@@ -1,6 +1,7 @@
 import json
-#from stepper import run_coin_motors
-#from coin_counter import CoinCounter 
+from stepper import run_coin_motors
+from banknote_motor_output import dispense_banknotes
+from coin_counter import CoinCounter 
 from kivy.clock import Clock
 
 from kivy.app import App
@@ -21,7 +22,7 @@ from kivy.core.window import Window
 Window.fullscreen = 'auto'
 
 #This is used for change background colour (R, G, B, A)
-Window.clearcolor = (0, 0, 0, 1.0)
+Window.clearcolor = (0.1, 0.1, 0.1, 1.0)
 
 Builder.load_string("""
 <ScreenOne>:
@@ -43,6 +44,9 @@ Builder.load_string("""
                 root.manager.transition.duration = 1
                 root.manager.current = 'screen_two'
                 app.update_screen_two_label()
+                app.moneyClear()
+                app.update_screen_zero_label()
+                    
         Button:
             text: "Maintenance mode"
             font_size: max(sp(15), self.width * 0.035)
@@ -205,7 +209,6 @@ Builder.load_string("""
                 on_release: 
                     root.on_ok() 
                     app.update_screen_two_label()
-                    app.update_screen_zero_label()
 
 
 <ScreenTwo>:
@@ -1152,36 +1155,36 @@ class MyApp(App):
     value_1000_banknote_stored = NumericProperty(0)
     coin_counter = None
 
-    #def on_start(self): 
+    def on_start(self): 
         #Start sensors when app launches
-        #self.coin_counter = CoinCounter() 
-        #self.coin_counter.start() 
-        #Clock.schedule_interval(self.update_screen_two_by_sensor, 0.1)
+        self.coin_counter = CoinCounter() 
+        self.coin_counter.start() 
+        Clock.schedule_interval(self.update_screen_two_by_sensor, 0.1)
 
-    #def on_stop(self): 
+    def on_stop(self): 
         #Clean up sensors when app closes
-        #if self.coin_counter: 
-            #self.coin_counter.stop()
+        if self.coin_counter: 
+            self.coin_counter.stop()
 
-    #def update_screen_two_by_sensor(self, dt): 
+    def update_screen_two_by_sensor(self, dt): 
         #Live update ScreenTwo with sensor counts
-        #if not self.coin_counter: 
-            #return 
+        if not self.coin_counter: 
+            return 
              
-        #counts = self.coin_counter.get_counts() 
+        counts = self.coin_counter.get_counts() 
          
         # Update coins parts
-        #if self.value_1_coin_inputted < counts.get('coins_1', 0):
-            #self.moneyPlus1coin()
-        #if self.value_2_coin_inputted < counts.get('coins_2', 0):
-            #self.moneyPlus2coin()
-        #if self.value_5_coin_inputted < counts.get('coins_5', 0):
-            #self.moneyPlus5coin()
-        #if self.value_10_coin_inputted < counts.get('coins_10', 0): 
-            #self.moneyPlus10coin()
+        if self.value_1_coin_inputted < counts.get('coins_1', 0):
+            self.moneyPlus1coin()
+        if self.value_2_coin_inputted < counts.get('coins_2', 0):
+            self.moneyPlus2coin()
+        if self.value_5_coin_inputted < counts.get('coins_5', 0):
+            self.moneyPlus5coin()
+        if self.value_10_coin_inputted < counts.get('coins_10', 0): 
+            self.moneyPlus10coin()
          
         # Trigger label updates 
-        #self.update_screen_two_label() 
+        self.update_screen_two_label() 
 
     def build(self):
 
@@ -1190,11 +1193,8 @@ class MyApp(App):
     # Temporary sub-program for demonstrating user have inputted an $1 coin in the machine
     # Await for further hardware integration
     def moneyPlus1coin(self):
-        if self.value_stored >= (self.value_inputted + 1):
-            self.value_inputted += 1
-            self.value_1_coin_inputted += 1
-        else:
-            pass #inventory is less than inputted value, should reject input.
+        self.value_inputted += 1
+        self.value_1_coin_inputted += 1
         self.update_screen_two_label()
 
     # Sub-program for user have decided claiming $1 in unassigned amount as a $1 coin
@@ -1226,11 +1226,8 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus2coin(self):
-        if self.value_stored >= (self.value_inputted + 2):
-            self.value_inputted += 2
-            self.value_2_coin_inputted += 1
-        else:
-            pass
+        self.value_inputted += 2
+        self.value_2_coin_inputted += 1
         self.update_screen_two_label()
 
     def moneyClaim2coin(self):
@@ -1258,11 +1255,8 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus5coin(self):
-        if self.value_stored >= (self.value_inputted + 5):
-            self.value_inputted += 5
-            self.value_5_coin_inputted += 1
-        else:
-            pass
+        self.value_inputted += 5
+        self.value_5_coin_inputted += 1
         self.update_screen_two_label()
 
     def moneyClaim5coin(self):
@@ -1290,11 +1284,8 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus10coin(self):
-        if self.value_stored >= (self.value_inputted + 10):
-            self.value_inputted += 10
-            self.value_10_coin_inputted += 1
-        else:
-            pass
+        self.value_inputted += 10
+        self.value_10_coin_inputted += 1
         self.update_screen_two_label()
 
     def moneyClaim10coin(self):
@@ -1605,12 +1596,13 @@ class MyApp(App):
         self.value_500_banknote_outputted = 0
         self.value_1000_banknote_inputted = 0
         self.value_1000_banknote_outputted = 0
-        #self.coin_counter.reset()
+        self.coin_counter.reset()
 
     #sub-program for output the desired combo of money
     #Await for further hardware integration
     def output_desired_combo(self):
-        #run_coin_motors(self.value_10_coin_outputted, self.value_1_coin_outputted,self.value_5_coin_outputted,self.value_2_coin_outputted)
+        dispense_banknotes(self.value_10_banknote_outputted,self.value_20_banknote_outputted,self.value_50_banknote_outputted,self.value_100_banknote_outputted,self.value_500_banknote_outputted,self.value_1000_banknote_outputted)
+        run_coin_motors(self.value_10_coin_outputted, self.value_1_coin_outputted,self.value_5_coin_outputted,self.value_2_coin_outputted)
         with open('money_storage.json', 'r') as json_file:
             data = json.load(json_file)
         self.value_1_coin_stored = self.value_1_coin_stored - self.value_1_coin_outputted
@@ -1646,7 +1638,6 @@ class MyApp(App):
     def update_screen_zero_label(self):
         storage = JsonStore('money_storage.json')
         self.value_1_coin_stored = storage.get('coins_1')
-        print(self.value_1_coin_stored)
         self.value_2_coin_stored = storage.get('coins_2')
         self.value_5_coin_stored = storage.get('coins_5')
         self.value_10_coin_stored = storage.get('coins_10')
@@ -1672,7 +1663,6 @@ class MyApp(App):
 
     # Update all widgets in screen two
     def update_screen_two_label(self):
-        self.update_screen_zero_label()
         self.value_stored = self.value_1_coin_stored + self.value_2_coin_stored * 2 + self.value_5_coin_stored * 5 + (self.value_10_coin_stored + self.value_10_banknote_stored) * 10 + self.value_20_banknote_stored * 20 + self.value_50_banknote_stored * 50 + self.value_100_banknote_stored * 100 + self.value_500_banknote_stored * 500 + self.value_1000_banknote_stored * 1000
         for screen in self.root.children:
             if isinstance(screen, ScreenTwo):
@@ -1685,11 +1675,13 @@ class MyApp(App):
 
     # Update all widgets in screen three
     def update_screen_three_label(self):
+        print(self.value_10_banknote_stored)
         self.value_1_coin_stored = self.value_1_coin_stored + self.value_1_coin_inputted
         self.value_2_coin_stored = self.value_2_coin_stored + self.value_2_coin_inputted
         self.value_5_coin_stored = self.value_5_coin_stored + self.value_5_coin_inputted
         self.value_10_coin_stored = self.value_10_coin_stored + self.value_10_coin_inputted
         self.value_10_banknote_stored = self.value_10_banknote_stored + self.value_10_banknote_inputted
+        print(self.value_10_banknote_stored)
         self.value_20_banknote_stored = self.value_20_banknote_stored + self.value_20_banknote_inputted
         self.value_50_banknote_stored = self.value_50_banknote_stored + self.value_50_banknote_inputted
         self.value_100_banknote_stored = self.value_100_banknote_stored + self.value_100_banknote_inputted
@@ -1709,7 +1701,6 @@ class MyApp(App):
                 screen.ids.value_500_banknote_label.text = f'$500 banknote inputted: {self.value_500_banknote_inputted}'
                 screen.ids.value_1000_banknote_label.text = f'$1000 banknote inputted: {self.value_1000_banknote_inputted}'
                 break
-
     #Update all widgets in screen four
     def update_screen_four_label(self):
         for screen in self.root.children:
