@@ -2088,6 +2088,16 @@ class MyApp(App):
                     self.moneyClaim2coin()
                 while (self.value_inputted >= 1) and (self.value_1_coin_stored > self.value_1_coin_outputted):
                     self.moneyClaim1coin()
+                while (self.value_inputted >= 1000) and (self.value_1000_banknote_stored > self.value_1000_banknote_outputted):
+                    self.moneyClaim1000banknote()
+                while (self.value_inputted >= 500) and (self.value_500_banknote_stored > self.value_500_banknote_outputted):
+                    self.moneyClaim500banknote()
+                while (self.value_inputted >= 100) and (self.value_100_banknote_stored > self.value_100_banknote_outputted):
+                    self.moneyClaim100banknote()
+                while (self.value_inputted >= 50) and (self.value_50_banknote_stored > self.value_50_banknote_outputted):
+                    self.moneyClaim50banknote()
+                while (self.value_inputted >= 20) and (self.value_20_banknote_stored > self.value_20_banknote_outputted):
+                    self.moneyClaim20banknote()
                 break
     
     #clear all output selection
