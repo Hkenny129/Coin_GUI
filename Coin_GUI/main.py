@@ -297,7 +297,6 @@ Builder.load_string("""
                     app.update_screen_two_label()
                     app.update_screen_zero_label()
 
-
 <ScreenTwo>:
     canvas.before:
         Color:
@@ -315,166 +314,6 @@ Builder.load_string("""
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
 
-        Button:
-            text: "Money +20 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.05, "top":0.8}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus20banknote()
-        
-        Button:
-            text: "Money +50 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.05, "top":0.7}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus50banknote()
-        
-        Button:
-            text: "Money +100 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.05, "top":0.6}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus100banknote()
-        
-        Button:
-            text: "Money +500 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.05, "top":0.5}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus500banknote()
-        
-        Button:
-            text: "Money +1000 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.05, "top":0.4}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus1000banknote()
-
-        Button:
-            text: "Money +1 coin(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.8}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus1coin()
-                
-        Button:
-            text: "Money +2 coin(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.7}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus2coin()
-                
-        Button:
-            text: "Money +5 coin(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.6}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus5coin()
-                
-        Button:
-            text: "Money +10 coin(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.5}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus10coin()
-                
-        Button:
-            text: "Money +10 banknote(test only)"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.4}
-            background_color : 1, 1, 0, 1
-            on_press:
-                app.moneyPlus10banknote()
-                
-        Button:
-            text: "Unidentified money inputted"
-            font_size: max(sp(15), self.width * 0.035)
-            size_hint: 0.4, 0.075
-            pos_hint: {"x":0.55, "top":0.3}
-            background_color : 1, 1, 0, 1
-            on_press: 
-                root.show_overlay(no_dim=True)
-                confirm_input_button.disabled = True
-                cancel_button.disabled = True
-                
-        RoundedButton:
-            id: confirm_input_button
-            text: "Next"
-            font_size: max(sp(40), self.width * 0.075)
-            outline_color: (0, 0, 0, 1) 
-            outline_width: 2
-            size_hint: 0.2, 0.1
-            pos_hint: {"x":0.7875, "top":0.15}
-            canvas.before:
-                Color:
-                    rgba: (0.73, 0.86, 0.89, 1)
-                RoundedRectangle:
-                    pos: self.pos
-                    size: self.size
-                    radius: [48,]
-            on_press:
-                root.manager.transition.duration = 0.0001
-                root.manager.current = 'screen_three'
-                app.update_screen_three_label()
-                
-        CancleButton:
-            id: cancel_button
-            text: "Cancel"
-            font_size: max(sp(40), self.width * 0.075)
-            outline_color: (0, 0, 0, 1) 
-            outline_width: 2
-            size_hint: 0.2, 0.1
-            pos_hint: {"x":0.005, "top":0.15}
-            canvas.before:
-                Color:
-                    rgba: (0.76, 0.27, 0.27, 1)
-                RoundedRectangle:
-                    pos: self.pos
-                    size: self.size
-                    radius: [48,]
-            on_press:
-                root.manager.transition.duration = 0.0001
-                app.output_original_combo()
-                app.moneyClear()
-                root.manager.current = 'screen_one'
-
-<ScreenThree>:
-    canvas.before:
-        Color:
-            rgba: 1, 1, 1, 0.5
-        Rectangle:
-            pos: self.pos
-            size: self.size
-            source: 'Background_Screen_1.jpeg'
-    FloatLayout:
-        Label:
-            id: total_money_label
-            text: 'Total Money: $0'
-            font_size: max(sp(40), self.width * 0.075)
-            outline_color: (0, 0, 0, 1) 
-            outline_width: 5
-            pos_hint: {"x": 0.4, "top": 0.9}
-            size_hint: 0.2, 0.2
-            background_color: 0, 1, 1, 1
         Label:
             id: value_1_coin_label
             text: '$1 coin inputted: 0'
@@ -564,7 +403,48 @@ Builder.load_string("""
                 root.manager.current = 'screen_four'
                 app.update_screen_four_label()
                 app.optimal_money_combo_assignment()
-
+                
+        RoundedButton:
+            id: confirm_input_button
+            text: "Next"
+            font_size: max(sp(40), self.width * 0.075)
+            outline_color: (0, 0, 0, 1) 
+            outline_width: 2
+            size_hint: 0.2, 0.1
+            pos_hint: {"x":0.7875, "top":0.15}
+            canvas.before:
+                Color:
+                    rgba: (0.73, 0.86, 0.89, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [48,]
+            on_press:
+                root.manager.transition.duration = 0.0001
+                root.manager.current = 'screen_three'
+                app.update_screen_three_label()
+                
+        CancleButton:
+            id: cancel_button
+            text: "Cancel"
+            font_size: max(sp(40), self.width * 0.075)
+            outline_color: (0, 0, 0, 1) 
+            outline_width: 2
+            size_hint: 0.2, 0.1
+            pos_hint: {"x":0.005, "top":0.15}
+            canvas.before:
+                Color:
+                    rgba: (0.76, 0.27, 0.27, 1)
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [48,]
+            on_press:
+                root.manager.transition.duration = 0.0001
+                app.output_original_combo()
+                app.moneyClear()
+                root.manager.current = 'screen_one'
+                
 <ScreenFour>:
     canvas.before:
         Color:
@@ -2010,33 +1890,22 @@ class MyApp(App):
 
     # Update all widgets in screen two
     def update_screen_two_label(self):
+        self.update_screen_zero_label()
+        print(self.root.children)
         self.value_stored = self.value_1_coin_stored + self.value_2_coin_stored * 2 + self.value_5_coin_stored * 5 + (self.value_10_coin_stored + self.value_10_banknote_stored) * 10 + self.value_20_banknote_stored * 20 + self.value_50_banknote_stored * 50 + self.value_100_banknote_stored * 100 + self.value_500_banknote_stored * 500 + self.value_1000_banknote_stored * 1000
-        for screen in self.root.children:
-            if isinstance(screen, ScreenTwo):
-                screen.ids.currently_inputted_label.text = f'You have inputted: ${self.value_inputted}'
-                if (self.value_inputted > 0):
-                    screen.ids.confirm_input_button.disabled = False
-                else:
-                    screen.ids.confirm_input_button.disabled = True
-                break
-
-    # Update all widgets in screen three
-    def update_screen_three_label(self):
-        print(self.value_10_banknote_stored)
         self.value_1_coin_stored = self.value_1_coin_stored + self.value_1_coin_inputted
         self.value_2_coin_stored = self.value_2_coin_stored + self.value_2_coin_inputted
         self.value_5_coin_stored = self.value_5_coin_stored + self.value_5_coin_inputted
         self.value_10_coin_stored = self.value_10_coin_stored + self.value_10_coin_inputted
         self.value_10_banknote_stored = self.value_10_banknote_stored + self.value_10_banknote_inputted
-        print(self.value_10_banknote_stored)
         self.value_20_banknote_stored = self.value_20_banknote_stored + self.value_20_banknote_inputted
         self.value_50_banknote_stored = self.value_50_banknote_stored + self.value_50_banknote_inputted
         self.value_100_banknote_stored = self.value_100_banknote_stored + self.value_100_banknote_inputted
         self.value_500_banknote_stored = self.value_500_banknote_stored + self.value_500_banknote_inputted
         self.value_1000_banknote_stored = self.value_1000_banknote_stored + self.value_1000_banknote_inputted
         for screen in self.root.children:
-            if isinstance(screen, ScreenThree):
-                screen.ids.total_money_label.text = f'Total Money: ${self.value_inputted}'
+            if isinstance(screen, ScreenTwo):
+                screen.ids.currently_inputted_label.text = f'You have inputted: ${self.value_inputted}'
                 screen.ids.value_1_coin_label.text = f'$1 coin inputted: {self.value_1_coin_inputted}'
                 screen.ids.value_2_coin_label.text = f'$2 coin inputted: {self.value_2_coin_inputted}'
                 screen.ids.value_5_coin_label.text = f'$5 coin inputted: {self.value_5_coin_inputted}'
@@ -2047,7 +1916,12 @@ class MyApp(App):
                 screen.ids.value_100_banknote_label.text = f'$100 banknote inputted: {self.value_100_banknote_inputted}'
                 screen.ids.value_500_banknote_label.text = f'$500 banknote inputted: {self.value_500_banknote_inputted}'
                 screen.ids.value_1000_banknote_label.text = f'$1000 banknote inputted: {self.value_1000_banknote_inputted}'
+                if (self.value_inputted > 0):
+                    screen.ids.confirm_input_button.disabled = False
+                else:
+                    screen.ids.confirm_input_button.disabled = True
                 break
+                
     #Update all widgets in screen four
     def update_screen_four_label(self):
         for screen in self.root.children:
