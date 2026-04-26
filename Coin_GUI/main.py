@@ -1978,7 +1978,8 @@ class MyApp(App):
     # sub-program for output the original combo of money inputted
     # Await for further hardware integration
     def output_original_combo(self):
-        pass
+        dispense_banknotes(self.value_10_banknote_inputted,self.value_20_banknote_inputted,self.value_50_banknote_inputted,self.value_100_banknote_inputted,self.value_500_banknote_inputted,self.value_1000_banknote_inputted)
+        run_coin_motors(self.value_10_coin_inputted, self.value_1_coin_inputted,self.value_5_coin_inputted,self.value_2_coin_inputted)
 
     # Update all widgets in screen zero
     def update_screen_zero_label(self):
