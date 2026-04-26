@@ -1433,6 +1433,7 @@ class MyApp(App):
     def moneyPlus1coin(self):
         self.value_inputted += 1
         self.value_1_coin_inputted += 1
+        self.value_1_coin_stored += 1
         self.update_screen_two_label()
 
     # Sub-program for user have decided claiming $1 in unassigned amount as a $1 coin
@@ -1466,6 +1467,7 @@ class MyApp(App):
     def moneyPlus2coin(self):
         self.value_inputted += 2
         self.value_2_coin_inputted += 1
+        self.value_2_coin_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim2coin(self):
@@ -1495,6 +1497,7 @@ class MyApp(App):
     def moneyPlus5coin(self):
         self.value_inputted += 5
         self.value_5_coin_inputted += 1
+        self.value_5_coin_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim5coin(self):
@@ -1524,6 +1527,7 @@ class MyApp(App):
     def moneyPlus10coin(self):
         self.value_inputted += 10
         self.value_10_coin_inputted += 1
+        self.value_10_coin_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim10coin(self):
@@ -1551,9 +1555,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus10banknote(self):
-        self.value_stored >= (self.value_inputted + 1)
         self.value_inputted += 10
         self.value_10_banknote_inputted += 1
+        self.self.value_10_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim10banknote(self):
@@ -1569,9 +1573,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus20banknote(self):
-        self.value_stored >= (self.value_inputted + 20)
         self.value_inputted += 20
         self.value_20_banknote_inputted += 1
+        self.self.value_20_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim20banknote(self):
@@ -1587,9 +1591,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus50banknote(self):
-        self.value_stored >= (self.value_inputted + 50)
         self.value_inputted += 50
         self.value_50_banknote_inputted += 1
+        self.self.value_50_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim50banknote(self):
@@ -1605,9 +1609,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus100banknote(self):
-        self.value_stored >= (self.value_inputted + 100)
         self.value_inputted += 100
         self.value_100_banknote_inputted += 1
+        self.self.value_100_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim100banknote(self):
@@ -1623,9 +1627,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus500banknote(self):
-        self.value_stored >= (self.value_inputted + 500)
         self.value_inputted += 500
         self.value_500_banknote_inputted += 1
+        self.self.value_500_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim500banknote(self):
@@ -1641,9 +1645,9 @@ class MyApp(App):
         self.update_plus_minus_button_status()
 
     def moneyPlus1000banknote(self):
-        self.value_stored >= (self.value_inputted + 1000)
         self.value_inputted += 1000
         self.value_1000_banknote_inputted += 1
+        self.self.value_1000_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim1000banknote(self):
@@ -1892,17 +1896,6 @@ class MyApp(App):
     def update_screen_two_label(self):
         self.update_screen_zero_label()
         print(self.root.children)
-        self.value_stored = self.value_1_coin_stored + self.value_2_coin_stored * 2 + self.value_5_coin_stored * 5 + (self.value_10_coin_stored + self.value_10_banknote_stored) * 10 + self.value_20_banknote_stored * 20 + self.value_50_banknote_stored * 50 + self.value_100_banknote_stored * 100 + self.value_500_banknote_stored * 500 + self.value_1000_banknote_stored * 1000
-        self.value_1_coin_stored = self.value_1_coin_stored + self.value_1_coin_inputted
-        self.value_2_coin_stored = self.value_2_coin_stored + self.value_2_coin_inputted
-        self.value_5_coin_stored = self.value_5_coin_stored + self.value_5_coin_inputted
-        self.value_10_coin_stored = self.value_10_coin_stored + self.value_10_coin_inputted
-        self.value_10_banknote_stored = self.value_10_banknote_stored + self.value_10_banknote_inputted
-        self.value_20_banknote_stored = self.value_20_banknote_stored + self.value_20_banknote_inputted
-        self.value_50_banknote_stored = self.value_50_banknote_stored + self.value_50_banknote_inputted
-        self.value_100_banknote_stored = self.value_100_banknote_stored + self.value_100_banknote_inputted
-        self.value_500_banknote_stored = self.value_500_banknote_stored + self.value_500_banknote_inputted
-        self.value_1000_banknote_stored = self.value_1000_banknote_stored + self.value_1000_banknote_inputted
         for screen in self.root.children:
             if isinstance(screen, ScreenTwo):
                 screen.ids.currently_inputted_label.text = f'You have inputted: ${self.value_inputted}'
