@@ -156,70 +156,70 @@ Builder.load_string("""
         Label:
             id: value_1_coin_label
             text: '$1 coin stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.8}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_2_coin_label
             text: '$2 coin stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.7}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_5_coin_label
             text: '$5 coin stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.6}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_10_coin_label
             text: '$10 coin stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.5}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_10_banknote_label
             text: '$10 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.4}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_20_banknote_label
             text: '$20 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.8}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_50_banknote_label
             text: '$50 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.7}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_100_banknote_label
             text: '$100 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.6}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_500_banknote_label
             text: '$500 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.5}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_1000_banknote_label
             text: '$1000 banknote stored: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(30), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.4}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
@@ -317,28 +317,28 @@ Builder.load_string("""
         Label:
             id: value_1_coin_label
             text: '$1 coin inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.8}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_2_coin_label
             text: '$2 coin inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.7}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_5_coin_label
             text: '$5 coin inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.6}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_10_coin_label
             text: '$10 coin inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.5}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
@@ -352,35 +352,35 @@ Builder.load_string("""
         Label:
             id: value_20_banknote_label
             text: '$20 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.8}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_50_banknote_label
             text: '$50 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.7}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_100_banknote_label
             text: '$100 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.6}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_500_banknote_label
             text: '$500 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.5}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
         Label:
             id: value_1000_banknote_label
             text: '$1000 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.6, "top": 0.4}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
