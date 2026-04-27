@@ -486,6 +486,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1_coin_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.725, "top":0.425}
@@ -502,6 +503,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1_coin_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.875, "top":0.425}
@@ -518,6 +520,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1_times_10_coin_plus_button
             text: "+10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.65, "top":0.425}
@@ -534,6 +537,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1_times_10_coin_minus_button
             text: "-10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.95, "top":0.425}
@@ -578,6 +582,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_2_coin_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.725, "top":0.575}
@@ -594,6 +599,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_2_coin_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.875, "top":0.575}
@@ -610,6 +616,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_2_times_10_coin_plus_button
             text: "+10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.65, "top":0.575}
@@ -626,6 +633,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_2_times_10_coin_minus_button
             text: "-10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.95, "top":0.575}
@@ -670,6 +678,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_5_coin_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.725, "top":0.725}
@@ -686,6 +695,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_5_coin_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.875, "top":0.725}
@@ -701,6 +711,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_5_times_10_coin_plus_button
             text: "+10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.65, "top":0.725}
@@ -717,6 +728,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_5_times_10_coin_minus_button
             text: "-10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.95, "top":0.725}
@@ -761,6 +773,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_coin_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.725, "top":0.875}
@@ -777,6 +790,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_coin_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.875, "top":0.875}
@@ -793,6 +807,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_times_10_coin_plus_button
             text: "+10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.65, "top":0.875}
@@ -809,6 +824,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_times_10_coin_minus_button
             text: "-10"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.95, "top":0.875}
@@ -853,6 +869,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.275, "top":0.125}
@@ -869,6 +886,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_10_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.425, "top":0.125}
@@ -913,6 +931,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_20_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.275, "top":0.275}
@@ -929,6 +948,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_20_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.425, "top":0.275}
@@ -973,6 +993,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_50_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.275, "top":0.425}
@@ -989,6 +1010,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_50_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.425, "top":0.425}
@@ -1033,6 +1055,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_100_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.275, "top":0.575}
@@ -1049,6 +1072,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_100_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.425, "top":0.575}
@@ -1093,6 +1117,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_500_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.275, "top":0.725}
@@ -1109,6 +1134,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_500_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             size_hint: 0.05, 0.1
             pos_hint: {"x":0.425, "top":0.725}
@@ -1153,6 +1179,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1000_banknote_plus_button
             text: "+1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             color: "black"
             size_hint: 0.05, 0.1
@@ -1170,6 +1197,7 @@ Builder.load_string("""
         PlusminusButton:
             id: value_1000_banknote_minus_button
             text: "-1"
+            color: "black"
             font_size: max(sp(20), self.width * 0.5)
             color: "black"
             size_hint: 0.05, 0.1
