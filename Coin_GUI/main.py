@@ -115,6 +115,7 @@ Builder.load_string("""
             on_press:
                 root.manager.transition.duration = 0.0001
                 root.manager.current = 'screen_two'
+                app.moneyClear()
                 app.update_screen_two_label()
         RoundedButton:
             text: "Current machine storage"
@@ -345,7 +346,7 @@ Builder.load_string("""
         Label:
             id: value_10_banknote_label
             text: '$10 banknote inputted: 0'
-            font_size: max(sp(40), self.width * 0.075)
+            font_size: max(sp(20), self.width * 0.075)
             pos_hint: {"x": 0.2, "top": 0.4}
             size_hint: 0.2, 0.2
             background_color: 0, 1, 1, 1
@@ -421,8 +422,8 @@ Builder.load_string("""
                     radius: [48,]
             on_press:
                 root.manager.transition.duration = 0.0001
-                root.manager.current = 'screen_three'
-                app.update_screen_three_label()
+                root.manager.current = 'screen_four'
+                app.update_screen_four_label()
                 
         CancleButton:
             id: cancel_button
@@ -466,22 +467,12 @@ Builder.load_string("""
             halign: "left"
             valign: "middle"
             background_color: 0, 1, 1, 1
-            
-        Label:
-            id: value_1_coin_label
-            text: '$1 coin'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.5, "top": 0.5}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
                     
         Image:
             source:'hkd_coin_1.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.5, "top":0.5}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.5, "top":0.48}
             
         PlusminusButton:
             id: value_1_coin_plus_button
@@ -561,22 +552,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_2_coin_label
-            text: '$2 coin'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.5, "top": 0.65}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
                     
         Image:
             source:'hkd_coin_2.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.5, "top":0.65}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.5, "top":0.63}
             keep_ratio: True 
             
         PlusminusButton:
@@ -657,22 +638,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_5_coin_label
-            text: '$5 coin'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.5, "top": 0.8}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
                     
         Image:
             source:'hkd_coin_5.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.5, "top":0.8}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.5, "top":0.78}
             keep_ratio: True 
             
         PlusminusButton:
@@ -752,22 +723,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_10_coin_label
-            text: '$10 coin'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.5, "top": 0.95}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1  
                     
         Image:
             source:'hkd_coin_10.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.5, "top":0.95}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.5, "top":0.93}
             keep_ratio: True 
             
         PlusminusButton:
@@ -849,21 +810,11 @@ Builder.load_string("""
             valign: "middle"
             background_color: 0, 1, 1, 1 
             
-        Label:
-            id: value_10_banknote_label
-            text: '$10 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.2}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
-            
         Image:
             source:'hkd_note_10.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.2}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.18}
             keep_ratio: True    
         
         PlusminusButton:
@@ -910,22 +861,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_20_banknote_label
-            text: '$20 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.35}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
                     
         Image:
             source:'hkd_note_20.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.35}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.33}
             keep_ratio: True
             
         PlusminusButton:
@@ -972,22 +913,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_50_banknote_label
-            text: '$50 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.5}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 1, 0, 0, 1
                     
         Image:
             source:'hkd_note_50.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.5}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.48}
             keep_ratio: True
             
         PlusminusButton:
@@ -1034,22 +965,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_100_banknote_label
-            text: '$100 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.65}
-            size_hint: 0.2, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
                     
         Image:
             source:'hkd_note_100.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.65}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.63}
             keep_ratio: True
             
         PlusminusButton:
@@ -1096,22 +1017,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_500_banknote_label
-            text: '$500 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.8}
-            size_hint: 0.3, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1
 
         Image:
             source:'hkd_note_500.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.8}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.78}
             keep_ratio: True
             
         PlusminusButton:
@@ -1158,22 +1069,12 @@ Builder.load_string("""
             halign: "center"
             valign: "middle"
             background_color: 0, 1, 1, 1 
-            
-        Label:
-            id: value_1000_banknote_label
-            text: '$1000 banknote'
-            font_size: max(sp(15), self.width * 0.035)
-            pos_hint: {"x": 0.05, "top": 0.95}
-            size_hint: 0.3, 0.2
-            text_size: self.size
-            halign: "left"
-            valign: "middle"
-            background_color: 0, 1, 1, 1 
         
         Image:
             source:'hkd_note_1000.png'
-            size_hint: 0.2,0.2
-            pos_hint: {"x":0.05, "top":0.95}
+            fit_mode: "scale-down"
+            size_hint: 0.18,0.18
+            pos_hint: {"x":0.05, "top":0.93}
             keep_ratio: True 
             
         PlusminusButton:
@@ -1585,7 +1486,7 @@ class MyApp(App):
     def moneyPlus10banknote(self):
         self.value_inputted += 10
         self.value_10_banknote_inputted += 1
-        self.self.value_10_banknote_stored += 1
+        self.value_10_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim10banknote(self):
@@ -1603,7 +1504,7 @@ class MyApp(App):
     def moneyPlus20banknote(self):
         self.value_inputted += 20
         self.value_20_banknote_inputted += 1
-        self.self.value_20_banknote_stored += 1
+        self.value_20_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim20banknote(self):
@@ -1621,7 +1522,7 @@ class MyApp(App):
     def moneyPlus50banknote(self):
         self.value_inputted += 50
         self.value_50_banknote_inputted += 1
-        self.self.value_50_banknote_stored += 1
+        self.value_50_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim50banknote(self):
@@ -1639,7 +1540,7 @@ class MyApp(App):
     def moneyPlus100banknote(self):
         self.value_inputted += 100
         self.value_100_banknote_inputted += 1
-        self.self.value_100_banknote_stored += 1
+        self.value_100_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim100banknote(self):
@@ -1657,7 +1558,7 @@ class MyApp(App):
     def moneyPlus500banknote(self):
         self.value_inputted += 500
         self.value_500_banknote_inputted += 1
-        self.self.value_500_banknote_stored += 1
+        self.value_500_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim500banknote(self):
@@ -1675,7 +1576,7 @@ class MyApp(App):
     def moneyPlus1000banknote(self):
         self.value_inputted += 1000
         self.value_1000_banknote_inputted += 1
-        self.self.value_1000_banknote_stored += 1
+        self.value_1000_banknote_stored += 1
         self.update_screen_two_label()
 
     def moneyClaim1000banknote(self):
