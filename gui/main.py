@@ -1,7 +1,16 @@
 import json
-#from stepper import run_coin_motors
-#from coin_counter import CoinCounter 
+from stepper import run_coin_motors
+from banknote_motor_output import dispense_banknotes
+from coin_counter import CoinCounter 
 from kivy.clock import Clock
+try:
+    # Optional bill-reader module (lives on the machine, not part of this repo)
+    from Colour_sensor import check_for_bill, latest_bill
+    COLOUR_SENSOR_AVAILABLE = True
+except ImportError:
+    check_for_bill = None
+    latest_bill = None
+    COLOUR_SENSOR_AVAILABLE = False
 
 from kivy.app import App
 from kivy.config import Config
@@ -1315,38 +1324,55 @@ class MyApp(App):
     value_1000_banknote_stored = NumericProperty(0)
     coin_counter = None
 
-    #def on_start(self): 
+    def on_start(self): 
         #Start sensors when app launches
-        #self.coin_counter = CoinCounter() 
-        #self.coin_counter.start() 
-        #Clock.schedule_interval(self.update_screen_two_by_sensor, 0.1)
+        self.coin_counter = CoinCounter() 
+        self.coin_counter.start() 
+        Clock.schedule_interval(self.update_screen_two_by_sensor, 0.1)
 
-    #def on_stop(self): 
+    def on_stop(self): 
         #Clean up sensors when app closes
-        #if self.coin_counter: 
-            #self.coin_counter.stop()
+        if self.coin_counter: 
+            self.coin_counter.stop()
 
-    #def update_screen_two_by_sensor(self, dt): 
+    def update_screen_two_by_sensor(self, dt): 
         #Live update ScreenTwo with sensor counts
-        #if not self.coin_counter: 
-            #return 
-               
-        #counts = self.coin_counter.get_counts() 
-         
+        if not self.coin_counter: 
+            return 
+             
+        counts = self.coin_counter.get_counts() 
+
         # Update coins parts
-        #if self.value_1_coin_inputted < counts.get('coins_1', 0):
-            #self.moneyPlus1coin()
-        #if self.value_2_coin_inputted < counts.get('coins_2', 0):
-            #self.moneyPlus2coin()
-        #if self.value_5_coin_inputted < counts.get('coins_5', 0):
-            #self.moneyPlus5coin()
-        #if self.value_10_coin_inputted < counts.get('coins_10', 0): 
-            #self.moneyPlus10coin()
-        #if check_for_bill = 10:
-            #self.moneyPlus10banknote()
-        #  
+        if self.value_1_coin_inputted < counts.get('coins_1', 0):
+            self.moneyPlus1coin()
+        if self.value_2_coin_inputted < counts.get('coins_2', 0):
+            self.moneyPlus2coin()
+        if self.value_5_coin_inputted < counts.get('coins_5', 0):
+            self.moneyPlus5coin()
+        if self.value_10_coin_inputted < counts.get('coins_10', 0): 
+            self.moneyPlus10coin()
+        detected_bill = None
+        if COLOUR_SENSOR_AVAILABLE:
+            check_for_bill()
+            detected_bill = latest_bill()
+            # Update banknote parts
+        if detected_bill == "10":
+            self.moneyPlus10banknote()
+        if detected_bill == "20":
+            self.moneyPlus20banknote()
+        if detected_bill == "50":
+            self.moneyPlus50banknote()
+        if detected_bill == "100":
+            self.moneyPlus100banknote()
+        if detected_bill == "200":
+            self.moneyPlus200banknote()
+        if detected_bill == "500":
+            self.moneyPlus500banknote()
+        if detected_bill == "1000":
+            self.moneyPlus1000banknote()
+         
         # Trigger label updates 
-        #self.update_screen_two_label() 
+        self.update_screen_two_label() 
 
     def build(self):
 
@@ -1750,12 +1776,13 @@ class MyApp(App):
         self.value_500_banknote_outputted = 0
         self.value_1000_banknote_inputted = 0
         self.value_1000_banknote_outputted = 0
-        #self.coin_counter.reset()
+        self.coin_counter.reset()
 
     #sub-program for output the desired combo of money
     #Await for further hardware integration
     def output_desired_combo(self):
-        #run_coin_motors(self.value_10_coin_outputted, self.value_1_coin_outputted,self.value_5_coin_outputted,self.value_2_coin_outputted)
+        dispense_banknotes(self.value_10_banknote_outputted,self.value_20_banknote_outputted,self.value_50_banknote_outputted,self.value_100_banknote_outputted,self.value_500_banknote_outputted,self.value_1000_banknote_outputted)
+        run_coin_motors(self.value_10_coin_outputted, self.value_1_coin_outputted,self.value_5_coin_outputted,self.value_2_coin_outputted)
         with open('money_storage.json', 'r') as json_file:
             data = json.load(json_file)
         self.value_1_coin_stored = self.value_1_coin_stored - self.value_1_coin_outputted
@@ -1785,7 +1812,8 @@ class MyApp(App):
     # sub-program for output the original combo of money inputted
     # Await for further hardware integration
     def output_original_combo(self):
-        self.moneyClear()
+        dispense_banknotes(self.value_10_banknote_inputted,self.value_20_banknote_inputted,self.value_50_banknote_inputted,self.value_100_banknote_inputted,self.value_500_banknote_inputted,self.value_1000_banknote_inputted)
+        run_coin_motors(self.value_10_coin_inputted, self.value_1_coin_inputted,self.value_5_coin_inputted,self.value_2_coin_inputted)
 
     # Update all widgets in screen zero
     def update_screen_zero_label(self):
